@@ -174,3 +174,10 @@
 *.lz
 *.lzma
 *.iso
+
+# StreetChat
+/dist/
+/uploads/
+/coverage/
+/.env.test
+*.sqlite

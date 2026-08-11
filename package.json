@@ -1,0 +1,33 @@
+{
+  "name": "streetchat",
+  "version": "1.0.0",
+  "description": "StreetChat — production-grade real-time communication platform built on StreetJS",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "dist/src/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --env-file-if-exists=.env dist/src/main.js",
+    "dev": "tsx --env-file-if-exists=.env watch src/main.ts",
+    "migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "migrate:down": "tsx --env-file-if-exists=.env scripts/migrate.ts --down",
+    "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "test": "tsx --test --test-force-exit tests/unit/**/*.test.ts tests/integration/**/*.test.ts",
+    "test:unit": "tsx --test --test-force-exit tests/unit/**/*.test.ts",
+    "test:integration": "tsx --test --test-force-exit tests/integration/**/*.test.ts",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "sharp": "^0.35.3",
+    "streetjs": "1.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
